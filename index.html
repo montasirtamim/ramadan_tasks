@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan Task</title>
+
+    <!-- Style CSS -->
+     <link rel="shortcut icon" href="assets/title_icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google font for project -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+    <!-- Body section -->
+<body class="bg-gray-50 font-sans">
+    <header class=" bg-emerald-800 text-white sticky top-0 z-50 shadow-lg relative">
+
+
+        <!-- Navbar -->
+        <nav class="flex justify-between items-center container mx-auto py-4 px-6">
+            <img src="./assets/logo.png" alt="" class="w-[225px] h-[31px]">
+            <ul class=" items-center gap-2 font-semibold hidden md:flex">
+                <li class="relative cursor-pointer after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#1b2e82] after:transition-all after:duration-1000 hover:after:w-full"><a href="index.html">Home</a></li>
+                <li class="relative cursor-pointer after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#1b2e82] after:transition-all after:duration-1000 hover:after:w-full"><a href="#countdown">Countdown</a></li>
+                <li class="relative cursor-pointer after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#1b2e82] after:transition-all after:duration-1000 hover:after:w-full"><a href="#tasbeeh">Tasbih</a></li>
+                <li class="relative cursor-pointer after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#1b2e82] after:transition-all after:duration-1000 hover:after:w-full"><a href="#zakat">Zakat</a></li>
+                <li class="relative cursor-pointer after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#1b2e82] after:transition-all after:duration-1000 hover:after:w-full"><a href="#quran">Quran</a></li>
+
+            </ul>
+            <span class="block md:hidden"><i class="fa-solid fa-bars"></i></span>
+        </nav>
+        <div class="flex justify-center items-center gap-3">
+            <label for="city-select" class="font-medium">শহর পরিবর্তন করুন:</label>
+            <select id="city-select" onchange="changeCity()" class="bg-emerald-700 text-white border border-emerald-500 rounded-lg px-3 py-1 focus:outline-none">
+                <option value="Dhaka">ঢাকা</option>
+                <option value="Chittagong">চট্টগ্রাম</option>
+                <option value="Sylhet">সিলেট</option>
+                <option value="Rajshahi">রাজশাহী</option>
+            </select>
+            </div>
+    </header>
+
+    <main class="container mx-auto px-4  py-8">
+        <section id="home" class="mb-12 text-center py-10 bg-emerlad-700 rounded-3xl text-white shadow-xl">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">আহলান সাহলান, মাহে রমাদান </h1>
+            <p class="text-lg font-#1b2e82 md:grid-cols-1 opacity-100"> রমাদান টাস্ক এপসে আপনাকে স্বাগতম, এখানে আপনি রমাজান মাসের সকল টিপস এবং পেয়ে যাবেন।</p>
+        </section>
+        <div id="countdown" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-orange-500 text-center">
+                <h3 class="text-lg font-semibold text-gray-600 mb-2">পরবর্তী ইফতার</h3>
+                <div id="iftar-timer" class="text-4xl font-mono font-bold text-orange-600">--:--:--</div>
+                <p id="iftar-time-display" class="text-sm text-gray-400 mt-2 italic">সময় লোড হচ্ছে...</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-blue-500 text-center">
+                <h3 class="text-lg font-semibold text-gray-600 mb-2">সেহরির শেষ সময়</h3>
+                <div id="sehri-timer" class="text-4xl font-mono font-bold text-blue-600">--:--:--</div>
+                <p id="sehri-time-display" class="text-sm text-gray-400 mt-2 italic">সময় লোড হচ্ছে...</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm overflow-hidden mb-8 border border-gray-100">
+            <div class="bg-emerald-700 p-4 text-white text-center">
+                <h2 class="text-xl font-bold">আজকের নামাজের সময়সূচি (<span id="display-city">ঢাকা</span>)</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 divide-x divide-gray-100">
+                <div class="p-4 text-center">
+                    <p class="text-gray-500 text-sm">ফজর</p>
+                    <p id="fajr" class="text-xl font-bold text-emerald-700">--:--</p>
+                </div>
+                <div class="p-4 text-center">
+                    <p class="text-gray-500 text-sm">যোহর</p>
+                    <p id="dhuhr" class="text-xl font-bold text-emerald-700">--:--</p>
+                </div>
+                <div class="p-4 text-center">
+                    <p class="text-gray-500 text-sm">আসর</p>
+                    <p id="asr" class="text-xl font-bold text-emerald-700">--:--</p>
+                </div>
+                <div class="p-4 text-center">
+                    <p class="text-gray-500 text-sm">মাগরিব</p>
+                    <p id="maghrib" class="text-xl font-bold text-emerald-700">--:--</p>
+                </div>
+                <div class="p-4 text-center">
+                    <p class="text-gray-500 text-sm">ইশা</p>
+                    <p id="isha" class="text-xl font-bold text-emerald-700">--:--</p>
+                </div>
+            </div>
+        </div>
+        <div id="tasbeeh" class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-emerald-600 text-center">
+                <h3 class="text-xl font-bold text-gray-700 mb-4"><i class="fas fa-beads text-emerald-600 mr-2"></i>ডিজিটাল তসবিহ</h3>
+                <div id="tasbeeh-count" class="text-5xl font-bold text-emerald-700 mb-6">০</div>
+                <div class="flex justify-center gap-4">
+                    <button onclick="countTasbeeh()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-full font-bold transition">গণনা</button>
+                    <button onclick="resetTasbeeh()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-full font-bold transition">রিসেট</button>
+                </div>
+
+
+            </div>
+
+            
+            <div id="dua" class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-emerald-600 mb-8">
+                <h3 class="text-xl font-bold text-gray-700 mb-6 text-center"><i class="fas fa-book text-emerald-600 mr-2"></i>তাসবিহ ও মাসনূন দোয়া সমূহ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
+                        <h4 class="font-bold text-emerald-800 mb-2">সুবহানাল্লাহ</h4>
+                        <p class="text-gray-700 text-sm">اَلْحَمْدُ لِلَّهِ</p>
+                        <p class="text-gray-600 text-xs mt-1 italic">৩৩ বার করে সকাল-সন্ধ্যা</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
+                        <h4 class="font-bold text-emerald-800 mb-2">আলহামদু লিল্লাহ</h4>
+                        <p class="text-gray-700 text-sm">الْحَمْدُ لِلَّهِ عَلَىٰ كُلِّ حَال</p>
+                        <p class="text-gray-600 text-xs mt-1 italic">নামাজের পর</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
+                        <h4 class="font-bold text-emerald-800 mb-2">লা ইলাহা ইল্লাল্লাহ</h4>
+                        <p class="text-gray-700 text-sm">لَا إِلَهَ إِلَّا اللَّهُ</p>
+                        <p class="text-gray-600 text-xs mt-1 italic">যেকোনো সময়</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
+                        <h4 class="font-bold text-emerald-800 mb-2">আস্তাগফিরুল্লাহ</h4>
+                        <p class="text-gray-700 text-sm">أَسْتَغْفِرُ اللَّهَ العَظِيم</p>
+                        <p class="text-gray-600 text-xs mt-1 italic">তওবার জন্য</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
+                        <h4 class="font-bold text-emerald-800 mb-2">আয়াতুল কুরসী</h4>
+                        <p class="text-gray-700 text-sm">اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوم</p>
+                        <p class="text-gray-600 text-xs mt-1 italic">সুরক্ষার জন্য</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
+                        <h4 class="font-bold text-emerald-800 mb-2">দরূদ শরীফ</h4>
+                        <p class="text-gray-700 text-sm">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّد</p>
+                        <p class="text-gray-600 text-xs mt-1 italic">নবীর জন্য দোয়া</p>
+                    </div>
+                </div>
+            </div>
+            
+           <div id="hadith" class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-emerald-600 mb-8">
+                <h3 class="text-xl font-bold text-gray-700 mb-6 text-center"><i class="fas fa-quote-left text-emerald-600 mr-2"></i>রমাদানের হাদিস সমূহ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
+                        <p class="text-gray-700 text-sm mb-2">"রমাদান মাস হল সেই মাস যাতে কুরআন নাজিল করা হয়েছে।"</p>
+                        <p class="text-gray-600 text-xs italic">- সহিহ বুখারি</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
+                        <p class="text-gray-700 text-sm mb-2">"যে ব্যক্তি ঈমানের সাথে ও সওয়াবের নিয়তে রমাদানের রোজা রাখে, তার অতীতের সমস্ত গুনাহ ক্ষমা করা হয়।"</p>
+                        <p class="text-gray-600 text-xs italic">- সহিহ বুখারি</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
+                        <p class="text-gray-700 text-sm mb-2">"রোজাদারের জন্য দুটি খুশির মুহূর্ত রয়েছে - ইফতারের সময় এবং আল্লাহর সাথে মিলিত হওয়ার সময়।"</p>
+                        <p class="text-gray-600 text-xs italic">- সহিহ মুসলিম</p>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-lg border-l-4 border-emerald-600">
+                        <p class="text-gray-700 text-sm mb-2">"রোজা আমার জন্য এবং আমি এর প্রতিদান দিই।"</p>
+                        <p class="text-gray-600 text-xs italic">- সহিহ বুখারি</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="zakat" class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-emerald-600">
+                <h3 class="text-xl font-bold text-gray-700 mb-4 text-center"><i class="fas fa-calculator text-emerald-600 mr-2"></i>জাকাত ক্যালকুলেটর</h3>
+                <input type="number" id="totalWealth" placeholder="মোট সম্পদ (টাকা)" class="w-full border p-3 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <button onclick="calculateZakat()" class="w-full bg-emerald-600 text-white py-3 rounded-lg font-bold hover:bg-emerald-700 transition">হিসাব করুন</button>
+                <p id="zakat-result" class="mt-4 text-center font-bold text-emerald-800"></p>
+            </div>
+
+            <div id="tracker" class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-emerald-600 lg:col-span-2">
+                <h3 class="text-xl font-bold text-gray-700 mb-6"><i class="fas fa-tasks text-emerald-600 mr-2"></i>আজকের ইবাদত লক্ষ্য</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <label class="flex items-center p-4 bg-gray-50 rounded-xl cursor-pointer hover:bg-emerald-50 transition">
+                        <input type="checkbox" class="w-5 h-5 accent-emerald-600 mr-3"> ৫ ওয়াক্ত নামাজ
+                    </label>
+                    <label class="flex items-center p-4 bg-gray-50 rounded-xl cursor-pointer hover:bg-emerald-50 transition">
+                        <input type="checkbox" class="w-5 h-5 accent-emerald-600 mr-3"> কুরআন তিলাওয়াত
+                    </label>
+                    <label class="flex items-center p-4 bg-gray-50 rounded-xl cursor-pointer hover:bg-emerald-50 transition">
+                        <input type="checkbox" class="w-5 h-5 accent-emerald-600 mr-3"> দান-সদকা
+                    </label>
+                    <label class="flex items-center p-4 bg-gray-50 rounded-xl cursor-pointer hover:bg-emerald-50 transition">
+                        <input type="checkbox" class="w-5 h-5 accent-emerald-600 mr-3"> দোয়া ও জিকির
+                    </label>
+                </div>
+            </div>
+
+            <div id="food_tracker" class="bg-emerald-50 p-8 rounded-2xl shadow-inner border-2 border-dashed border-emerald-200 text-center">
+                <h3 class="text-xl font-bold text-emerald-800 mb-4">স্বাস্থ্যকর টিপস</h3>
+                <p id="food-tip" class="text-emerald-700 italic mb-6">"ইফতারে বেশি করে পানি ও তরল খাবার খান।"</p>
+                <button onclick="suggestFood()" class="text-emerald-600 font-bold hover:underline">পরের টিপসটি দেখুন →</button>
+            </div>
+
+        </div>
+    
+    </main>
+    <section id="quran" class="bg-white rounded-3xl shadow-sm overflow-hidden mb-8 border border-gray-100">
+    <div class="bg-emerald-700 p-4 text-white flex justify-between items-center px-6">
+        <h2 class="text-xl font-bold italic"><i class="fas fa-book-open mr-2"></i>আল-কুরআন</h2>
+        <select id="surah-select" onchange="loadSurah()" class="bg-emerald-600 text-white border border-emerald-400 rounded-lg px-2 py-1 focus:outline-none text-sm">
+            <option value="">সূরা নির্বাচন করুন</option>
+            </select>
+    </div>
+    
+    <div id="quran-content" class="p-6 max-h-[500px] overflow-y-auto bg-slate-50">
+        <p class="text-center text-gray-500 italic">উপরে একটি সূরা নির্বাচন করুন...</p>
+    </div>
+</section>
+
+<footer class="mt-12 py-8 bg-emerald-200 text-white text-center">
+    <p>©2026 Ramadan Tasks | ইবাদতে আসুক পূর্ণতা</p>
+</footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
